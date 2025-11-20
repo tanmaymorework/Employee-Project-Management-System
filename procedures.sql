@@ -1,0 +1,43 @@
+-- procedures.sql
+-- Example stored procedures / functions and a trigger.
+-- NOTE: Syntax differs slightly between MySQL and PostgreSQL. Both examples provided.
+
+-- MySQL-style procedure: promote an employee (increase salary by percent)
+-- DELIMITER $$
+-- CREATE PROCEDURE promote_employee(IN in_emp_id INT, IN pct_increase DECIMAL(5,2))
+-- BEGIN
+--   INSERT INTO salaries (emp_id, amount, from_date)
+--   SELECT emp_id, ROUND(amount * (1 + pct_increase/100),2), CURRENT_DATE
+--   FROM salaries
+--   WHERE emp_id = in_emp_id
+--   ORDER BY from_date DESC
+--   LIMIT 1;
+-- END$$
+-- DELIMITER ;
+
+-- PostgreSQL-style function: promote employee
+-- CREATE OR REPLACE FUNCTION promote_employee_pg(in_emp_id INT, pct_increase NUMERIC)
+-- RETURNS VOID AS $$
+-- BEGIN
+--   INSERT INTO salaries (emp_id, amount, from_date)
+--   SELECT emp_id, ROUND(amount * (1 + pct_increase/100),2), CURRENT_DATE
+--   FROM salaries
+--   WHERE emp_id = in_emp_id
+--   ORDER BY from_date DESC
+--   LIMIT 1;
+-- END;
+-- $$ LANGUAGE plpgsql;
+
+-- Example trigger: ensure allocation_percent stays <=100 in MySQL (also handled by CHECK)
+-- DELIMITER $$
+-- CREATE TRIGGER trg_check_allocation
+-- BEFORE INSERT ON employee_project
+-- FOR EACH ROW
+-- BEGIN
+--   IF NEW.allocation_percent > 100 THEN
+--     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Allocation percent cannot exceed 100';
+--   END IF;
+-- END$$
+-- DELIMITER ;
+
+-- Helpful note: adapt delimiters and minor syntax for your target DB engine.
