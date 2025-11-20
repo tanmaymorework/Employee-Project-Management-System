@@ -1,4 +1,4 @@
-# Cognizant SQL Project - Sample Work
+#  SQL Project - Sample Work
 This repository contains a small, well-documented SQL project you can upload to GitHub to demonstrate SQL skills.
 
 **What's included**
